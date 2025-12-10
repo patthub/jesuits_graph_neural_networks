@@ -1,0 +1,26 @@
+flowchart TD
+
+    A[Pełne teksty źródłowe<br>(listy, akta, dokumenty)] --> B[NLP]
+    
+    subgraph NLP[Ekstrakcja wiedzy]
+        B1[NER:<br>osoby, instytucje, miejsca, daty]
+        B2[Normalizacja encji<br>Entity Resolution]
+        B3[Ekstrakcja relacji:<br>- współwystępowanie<br>- korespondencja<br>- afiliacje<br>- pokrewieństwa]
+    end
+
+    B --> B1 --> C[Znormalizowane encje]
+    B1 --> B2 --> C
+    B2 --> B3 --> D[Relacje z proweniencją i czasem]
+
+    C --> E[Budowa grafu (LPG)]
+    D --> E
+
+    subgraph G[Labeled Property Graph]
+        E1[Węzły:<br>Person, Institution, Document]
+        E2[Krawędzie:<br>CO_OCCURS_WITH,<br>CORRESPONDS_WITH,<br>MENTION_IN,<br>HOLDS_OFFICE_IN...]
+        E3[Atrybuty:<br>czas, typ, waga,<br>proweniencja]
+    end
+
+    E --> E1
+    E --> E2
+    E --> E3
